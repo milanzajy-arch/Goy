@@ -1,0 +1,34 @@
+name: Build Flashback modif
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Moulberry/Flashback
+          ref: 3b31c5f20f96a16ed8352ff079ad25c921f92bd5
+          path: src-flashback
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Terapkan modifikasi
+        run: unzip -o modif.zip -d src-flashback
+      - name: Build
+        working-directory: src-flashback
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+      - name: Rilis jar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JAR=$(ls src-flashback/build/libs/*.jar | grep -v sources | head -1)
+          cp "$JAR" flashback-modif.jar
+          gh release create "modif-${{ github.run_number }}" flashback-modif.jar --title "Flashback modif ${{ github.run_number }}" --notes "Jar siap pakai"
