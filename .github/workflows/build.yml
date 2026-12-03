@@ -31,4 +31,4 @@ jobs:
         run: |
           JAR=$(ls src-flashback/build/libs/*.jar | grep -v sources | head -1)
           cp "$JAR" flashback-modif.jar
-          gh release create "modif-${{ github.run_number }}" flashback-modif.jar --title "Flashback modif ${{ github.run_number }}" --notes "Jar siap pakai"
+          gh release create "modif-${{ github.run_number }}" flashback-modif.jar --title "Flashback release ${{ github.run_number }}" --notes "Jar siap pakai"
